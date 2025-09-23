@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import userImg from '../../assets/user.png'
 import flagImg from '../../assets/report.png'
+import { toast } from 'react-toastify';
 
 const Players = ({ player, setAvailAbleBalance, availAbleBalance , purchasedPlayers , setPurchasedPlayers }) => {
     const [isSelected, setisSelected] = useState(false)
@@ -8,7 +9,7 @@ const Players = ({ player, setAvailAbleBalance, availAbleBalance , purchasedPlay
     const handlePlayers = (playersData) => {
         const playersPrice = parseInt(playersData.price.split('৳').join('').split(',').join(''))
         if(availAbleBalance < playersPrice){
-            alert('not enough coin')
+            toast('not enough coin')
             return
         }
         setisSelected(true)

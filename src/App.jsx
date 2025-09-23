@@ -1,11 +1,14 @@
 import { Suspense, useState } from 'react'
 import './App.css'
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import AvailablePlayers from './components/AvailablePlayers/AvailablePlayers'
 import Nav from './components/Nav/Nav'
 import SelectedPlayers from './components/SelectedPlayers/SelectedPlayers'
 import Banner from './components/Banner/Banner'
 import Newsletter from './components/Newletter/Newsletter'
+import Footer from './components/Footer/Footer'
 
 const playersPromise = fetch('/players.json').then(res => res.json())
 
@@ -38,9 +41,10 @@ function App() {
       </Suspense> : <SelectedPlayers removePlayer={removePlayer} purchasedPlayers={purchasedPlayers}></SelectedPlayers>
       }
 
-      <Newsletter></Newsletter>
       
+      <Footer></Footer>
       
+      <ToastContainer/>
     </>
   )
 }
