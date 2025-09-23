@@ -1,4 +1,5 @@
 import React from 'react';
+import deleteImg from '../../assets/Vector.png'
 
 const SelectedCard = ({purchasedPlayer , removePlayer}) => {
     //console.log(purchasedPlayer)
@@ -15,7 +16,7 @@ const SelectedCard = ({purchasedPlayer , removePlayer}) => {
                     </div>
                 </div>
                 <div onClick={handleRemove}>
-                    <img src="https://i.ibb.co.com/sdsfWXd4/Frame.png" alt="" />
+                    <img src={deleteImg} alt="" />
                 </div>
             </div>
     );

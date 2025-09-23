@@ -8,9 +8,9 @@ const Footer = () => {
            <div className='max-w-[1250px] mx-auto'>
             <Newsletter></Newsletter>
             <div className='flex justify-center items-center'>
-                <img src={footerImg} alt="" className='mt-48'/>
+                <img src={footerImg} alt="" className='md:mt-48 mt-60'/>
             </div>
-            <div className='flex justify-between mt-12'>
+            <div className='flex md:flex-row flex-col justify-between mt-12 p-5 md:p-0'>
                <div className='text-white'>
                 <h4 className='font-semibold'>About Us</h4>
                 <p className='my-4'>We are a passionate team <br/>dedicated to providing the best <br/>services to our customers.</p>

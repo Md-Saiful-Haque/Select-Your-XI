@@ -20,7 +20,7 @@ const Players = ({ player, setAvailAbleBalance, availAbleBalance , purchasedPlay
 
     return (
         <div className="card bg-base-100 shadow-sm p-4">
-            <figure>
+            <figure className='w-full'>
                 <img
                     src={player.player_image}
                     alt="Shoes" />
