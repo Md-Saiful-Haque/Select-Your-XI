@@ -4,6 +4,8 @@ import './App.css'
 import AvailablePlayers from './components/AvailablePlayers/AvailablePlayers'
 import Nav from './components/Nav/Nav'
 import SelectedPlayers from './components/SelectedPlayers/SelectedPlayers'
+import Banner from './components/Banner/Banner'
+import Newsletter from './components/Newletter/Newsletter'
 
 const playersPromise = fetch('/players.json').then(res => res.json())
 
@@ -22,7 +24,8 @@ function App() {
   return (
     <>
       <Nav availAbleBalance={availAbleBalance}></Nav>
-      <div className='flex justify-between items-center max-w-[1250px] mx-auto mt-5'>
+      <Banner></Banner>
+      <div className='flex justify-between items-center max-w-[1250px] mx-auto mt-20'>
         <h3 className='text-2xl font-bold'>{toggle === true ? "Available Players" : `Selected Players (${purchasedPlayers.length}/7)`}</h3>
         <div>
           <button onClick={()=>setToggle(true)} className={`btn ${toggle === true ? 'bg-[#E7FE29]' : ""} rounded-l-[12px] py-2 px-7`}>Available</button>
@@ -34,6 +37,8 @@ function App() {
         <AvailablePlayers availAbleBalance={availAbleBalance} setAvailAbleBalance={setAvailAbleBalance} playersPromise={playersPromise} purchasedPlayers={purchasedPlayers} setPurchasedPlayers={setPurchasedPlayers}></AvailablePlayers>
       </Suspense> : <SelectedPlayers removePlayer={removePlayer} purchasedPlayers={purchasedPlayers}></SelectedPlayers>
       }
+
+      <Newsletter></Newsletter>
       
       
     </>
